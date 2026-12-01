@@ -1,0 +1,353 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={A binary moment criterion for infinite extendibility of order-statistic product densities},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Necessary and sufficient binary Hankel moment criterion and smooth logarithmic-derivative criterion for infinite extendibility of order-statistic product densities}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\C}{\mathcal{C}}
+
+\title[Binary moment criterion for order-statistic extendibility]{A binary moment criterion for infinite extendibility of order-statistic product densities}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60G09, 44A60, 62G30}
+\keywords{Infinite extendibility, exchangeability, de Finetti's theorem, order statistics, binary moment cone, Hankel matrices}
+
+\begin{document}
+
+\begin{abstract}
+Let $f(x) = \prod_{k = 1}^d g_k(x_{(k)})$ be a Lebesgue probability density on $\R^d$ ($d \ge 2$) built from finite nonnegative measurable factors $g_k$ evaluated at the order statistics $x_{(1)} \le \cdots \le x_{(d)}$. Answering an open question of Mai, we characterize when $f$ is infinitely extendible, meaning its law equals $\E Q^{\otimes d}$ for a random probability measure $Q$ on $\R$. Besides vanishing almost everywhere outside $S^d$ where $S = \bigcap_k \{g_k > 0\}$, the criterion requires two Hankel matrices of the vector $b_n(x, y) = \prod_{k \le n} g_k(x) \prod_{k > n} g_k(y)$ to be positive semidefinite for almost every $x < y$ in $S$. For $d \in \{2, 3\}$ this reduces to adjacent-ratio monotonicity; for $d \ge 4$ monotonicity is insufficient, separated explicitly at $t = 25/2$ versus $t = 13$. For positive $C^1$ factors on an interval, we deduce an exact pointwise criterion on logarithmic-derivative gaps.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+A probability law $P$ on $\R^d$ ($d \ge 2$) is \emph{infinitely extendible} if it is the $d$-dimensional marginal of an infinite exchangeable sequence, or equivalently, by de Finetti's theorem, if $P = \E Q^{\otimes d}$ for a random probability measure $Q$ on $\R$ (which need not possess a density). Consider Lebesgue probability densities of the ordered product form
+\begin{equation}\label{eq:density}
+f(x) = \prod_{k = 1}^d g_k(x_{(k)}), \qquad x = (x_1, \dots, x_d) \in \R^d,
+\end{equation}
+where $x_{(1)} \le \cdots \le x_{(d)}$ are the order statistics of $x$, each $g_k : \R \to [0, \infty)$ is finite and measurable (allowing $0$ and excluding $+\infty$), and $\int_{\R^d} f = 1$. Selecting Borel representatives modifies $f$ only on a null set. Write
+\[
+S = \{x \in \R : g_1(x) > 0, \dots, g_d(x) > 0\}
+\]
+for the common positive support of the rank factors.
+
+Mai~\cite[Section~7.1(ii), p.~70]{Mai2020} asked for a usable characterization of infinite extendibility within the family~\eqref{eq:density}. Earlier, Gnedin~\cite{Gnedin1995} characterized densities depending only on the extremes—for instance, $f(x) = g(x_{(d)})$ on $(0, \infty)^d$ is infinitely extendible exactly when $g$ has a nonincreasing version—while general functional criteria for extendibility were studied by Konstantopoulos and Yuan~\cite{KY2019}. The univariate truncated moment matrices appearing below are classical; see Curto and Fialkow~\cite[Section~4]{CF1991}. Our contribution reduces infinite extendibility for the full ordered product family~\eqref{eq:density} to a two-location homogeneous binary moment test, constructed explicitly on finite ordered partitions and extended to arbitrary measurable factors.
+
+For $x < y$ in $S$, form the two-location product vector $b(x, y) = (b_0(x, y), \dots, b_d(x, y))$ with
+\begin{equation}\label{eq:b}
+b_n(x, y) = \prod_{k = 1}^n g_k(x) \prod_{k = n + 1}^d g_k(y), \qquad 0 \le n \le d,
+\end{equation}
+where empty products equal $1$. For a real vector $b = (b_0, \dots, b_d)$, the \emph{binary Hankel tests} are the positive semidefiniteness conditions (permitting singular matrices)
+\begin{align}
+d = 2r &: \qquad (b_{i + j})_{i, j = 0}^r \succeq 0, \qquad (b_{i + j + 1})_{i, j = 0}^{r - 1} \succeq 0; \label{eq:even} \\
+d = 2r + 1 &: \qquad (b_{i + j})_{i, j = 0}^r \succeq 0, \qquad (b_{i + j + 1})_{i, j = 0}^r \succeq 0. \label{eq:odd}
+\end{align}
+
+\begin{theorem}[Binary moment characterization]\label{thm:main}
+The ordered product density~\eqref{eq:density} is infinitely extendible if and only if both of the following hold:
+\begin{enumerate}
+\item $f = 0$ almost everywhere on $\R^d \setminus S^d$;
+\item for Lebesgue-almost every pair $(x, y) \in S^2$ with $x < y$, the vector $b(x, y)$ in~\eqref{eq:b} satisfies~\eqref{eq:even} or~\eqref{eq:odd}, according to the parity of $d$.
+\end{enumerate}
+\end{theorem}
+
+Intuitively, why do pairwise two-location tests suffice to guarantee a global de Finetti mixture across arbitrarily many points? When a law is $\E Q^{\otimes d}$, the density on a small labeled rectangle putting $n$ coordinates near $x$ and $d - n$ coordinates near $y$ approximates $\E[Q_x^n Q_y^{d - n}]$, forcing $b(x, y)$ into the closed homogeneous binary moment cone $\C_d$ characterized by~\eqref{eq:even}--\eqref{eq:odd}. Conversely, on a finite ordered partition $A_1 < \cdots < A_m$, the ordered product factors depend only on how many coordinates lie to the left of each boundary $j$. Placing an independent binary moment pair $(U_j, V_j)$ at every boundary $1 \le j < m$ causes the ratio products to telescope rank by rank into the exact cell weights $a_{k, i_k}$, after which a Lusin approximation on compact subsets of $S$ and weak closedness of infinitely extendible laws extend the representation to arbitrary measurable factors.
+
+For smooth factors on an interval, the pairwise test collapses to a pointwise differential condition. Let $\C_0 = [0, \infty)$, $\C_1 = [0, \infty)^2$, and for $j \ge 2$ let $\C_j$ be the homogeneous binary moment cone of degree $j$ defined in Section~\ref{sec:binary}.
+
+\begin{theorem}[Differential criterion on an interval]\label{thm:diff}
+Suppose all factors $g_1, \dots, g_d$ are positive and continuously differentiable on an open interval $I \subset \R$, vanish outside $I$, and satisfy $0 < \int_{I^d} f < \infty$. Set
+\[
+a_k(s) = \frac{\mathrm{d}}{\mathrm{d}s} \log g_k(s), \qquad \delta_k(s) = a_k(s) - a_{k + 1}(s), \qquad 1 \le k < d.
+\]
+Then the normalized density is infinitely extendible if and only if
+\[
+(\delta_1(s), \dots, \delta_{d - 1}(s)) \in \C_{d - 2} \qquad \text{for every } s \in I.
+\]
+In particular, when $d = 4$, the exact necessary and sufficient conditions are $\delta_2(s) \ge 0$ and $\begin{pmatrix} \delta_1(s) & \delta_2(s) \\ \delta_2(s) & \delta_3(s) \end{pmatrix} \succeq 0$ for all $s \in I$.
+\end{theorem}
+
+Section~\ref{sec:binary} characterizes the homogeneous binary moment cone $\C_d$. Section~\ref{sec:grid} constructs the exact telescoping mixture on finite ordered partitions. Section~\ref{sec:proof} proves Theorem~\ref{thm:main} for general measurable factors, derives the adjacent-ratio corollary in dimensions $2$ and $3$, and proves Theorem~\ref{thm:diff}. Section~\ref{sec:examples} establishes the sharp dimension-four separation between $t = 25/2$ and $t = 13$ (Figure~\ref{fig:quartic}), discusses the smooth counterexample (Figure~\ref{fig:smooth}), records independent exact-arithmetic verification checks (Figure~\ref{fig:verif}), and states the scope limits and open questions.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_d4_hankel_vs_monotone_cone.pdf}
+\caption{Exact separation for the two-cell family of Proposition~\ref{prop:threshold} with unnormalized binary vector $(1, 1, 2, 5, t)$ and normalizing constant $t + 37$. (a) Adjacent factor ratios are nondecreasing between the cells exactly for $t \ge 25/2$, while membership in $\C_4$ and infinite extendibility hold exactly for $t \ge 13$. (b) Exact determinant $\det H = t - 13$ (shifted matrix $K$ has $\det K = 1$). (c) Direct numerical computation of $\lambda_{\min}(H)$ crosses zero at the included boundary $t = 13$; at $t = 63/5$, $\det H = -2/5$ and pairing $(v^2 - 3uv + u^2)^2$ with the normalized vector yields $-1/124$.}
+\label{fig:quartic}
+\end{figure}
+
+\section{Homogeneous binary moment cones}\label{sec:binary}
+
+For $d \ge 0$, define the homogeneous binary moment cone
+\[
+\C_d = \operatorname{cone}\bigl\{(u^n v^{d - n})_{n = 0}^d : u, v \ge 0\bigr\} \subset \R^{d + 1},
+\]
+with the convention $0^0 = 1$ for monomials of degree zero. Note that $\C_0 = [0, \infty)$ and $\C_1 = [0, \infty)^2$.
+
+\begin{lemma}[Binary cone representation and Hankel test]\label{lem:binary}
+For every $d \ge 2$, the cone $\C_d$ is closed. Every $b \in \C_d$ is a nonnegative linear combination of at most $d + 1$ generators, and equivalently admits a representation $b_n = \E[U^n V^{d - n}]$ ($0 \le n \le d$) for a finitely supported nonnegative random pair $(U, V)$. Moreover, $b \in \C_d$ if and only if $b$ satisfies~\eqref{eq:even} or~\eqref{eq:odd}.
+\end{lemma}
+
+\begin{proof}
+Normalizing nonzero generators by $u + v = 1$ gives a compact base on which the positive linear functional $L(b) = \sum_{n = 0}^d \binom{d}{n} b_n$ equals $1$. Hence $\C_d$ is closed. By Carath\'eodory's theorem for cones in $\R^{d + 1}$, every $b \in \C_d$ uses at most $d + 1$ generators; absorbing the nonnegative weights into the $d$-th powers of the coordinates yields the finitely supported pair $(U, V)$.
+
+To identify the dual cone, observe that a homogeneous real polynomial $P(u, v)$ of degree $d$ is nonnegative on $u, v \ge 0$ if and only if it decomposes as
+\begin{align*}
+d = 2r &: \qquad P(u, v) = \sum_a A_a(u, v)^2 + u v \sum_b B_b(u, v)^2, \\
+d = 2r + 1 &: \qquad P(u, v) = v \sum_a A_a(u, v)^2 + u \sum_b B_b(u, v)^2,
+\end{align*}
+with $\deg A_a = r$, and $\deg B_b = r - 1$ (even $d$) or $\deg B_b = r$ (odd $d$). Indeed, setting $p(t) = P(t, 1)$, the globally nonnegative polynomial $p(z^2)$ factors over $\mathbb{C}$ into conjugate pairs and even-multiplicity real roots, giving $p(z^2) = f_1(z)^2 + f_2(z)^2$. Writing each $f_\alpha(z) = a_\alpha(z^2) + z c_\alpha(z^2)$ and averaging at $z$ and $-z$ yields $p(t) = \sum_\alpha a_\alpha(t)^2 + t \sum_\alpha c_\alpha(t)^2$ with the stated degree bounds; homogenizing recovers $P(u, v)$ identically (including along $v = 0$).
+
+Pairing $P(u, v) = \sum_{n = 0}^d c_n u^n v^{d - n}$ with $b$ via $\sum_{n = 0}^d c_n b_n$, nonnegativity on all displayed sum-of-squares forms is equivalent to~\eqref{eq:even} or~\eqref{eq:odd}. Necessity follows by taking expectations of those squares under $(U, V)$, and sufficiency follows from hyperplane separation for the closed convex cone $\C_d$.
+\end{proof}
+
+\begin{remark}\label{rem:homogeneous}
+Lemma~\ref{lem:binary} is a homogeneous binary moment test, not a classical Stieltjes test for $\E[R^n]$ with $V = 1$. An atom at $(u, v) = (1, 0)$ contributes only to $b_d$: for example, $(1, 1, 1, 2) \in \C_3$ via atoms $(1, 1)$ and $(1, 0)$ of equal weight, even though no nonnegative random variable $R$ satisfies $\E[(R - 1)^2] = 0$ and $\E[R^3] = 2$. Singular positive semidefinite Hankel matrices are essential throughout.
+\end{remark}
+
+\section{Finite ordered partition construction}\label{sec:grid}
+
+Let $A_1, \dots, A_m \subset \R$ be measurable sets of positive finite Lebesgue measure $|A_i|$, ordered so that every point of $A_i$ lies strictly below every point of $A_j$ whenever $i < j$. Suppose $g_k = a_{k i} > 0$ on $A_i$ for $1 \le k \le d$ and all factors vanish outside $\bigcup_{i = 1}^m A_i$.
+
+\begin{lemma}[Telescoping finite-partition mixture]\label{lem:grid}
+The normalized ordered product density on $A_1, \dots, A_m$ is infinitely extendible if and only if for every boundary $1 \le j < m$,
+\[
+\left(\prod_{k \le n} a_{k j} \prod_{k > n} a_{k, j + 1}\right)_{n = 0}^d \in \C_d.
+\]
+When this holds, a finite mixture of at most $(d + 1)^{m - 1}$ i.i.d.\ product laws suffices (a single law when $m = 1$).
+\end{lemma}
+
+\begin{proof}
+For necessity, suppose $P = \E Q^{\otimes d}$. Evaluating $P$ on the labeled product rectangle $A_j^n \times A_{j + 1}^{d - n}$ (where every point has exactly $n$ coordinates in $A_j$ and $d - n$ in $A_{j + 1}$, ordered automatically since $A_j < A_{j + 1}$) and dividing by $|A_j|^n |A_{j + 1}|^{d - n}$ shows that the normalized binary vector equals $\E\bigl[(Q(A_j)/|A_j|)^n (Q(A_{j + 1})/|A_{j + 1}|)^{d - n}\bigr] \in \C_d$.
+
+For sufficiency, divide the $j$-th boundary vector by the positive scalar $\prod_{k = 1}^d a_{k, j + 1}$ and invoke Lemma~\ref{lem:binary} to choose independent finitely supported nonnegative pairs $(U_j, V_j)$ ($1 \le j < m$, each supported on at most $d + 1$ points) satisfying
+\[
+B_j(n) = \prod_{k = 1}^n \frac{a_{k j}}{a_{k, j + 1}} = \E\bigl[U_j^n V_j^{d - n}\bigr], \qquad 0 \le n \le d.
+\]
+Set $C = \prod_{k = 1}^d a_{k m} > 0$ and define the random nonnegative piecewise-constant function
+\[
+q(x) = C^{1 / d} \left(\prod_{j = i}^{m - 1} U_j\right) \left(\prod_{j = 1}^{i - 1} V_j\right) \qquad (x \in A_i),
+\]
+with $q = 0$ outside $\bigcup_{i = 1}^m A_i$. Given any tuple $(x_1, \dots, x_d) \in \bigl(\bigcup_i A_i\bigr)^d$, let $i_1 \le \cdots \le i_d$ be the sorted cell indices of its coordinates and put $n_j = \#\{k : i_k \le j\}$. Then $x_k$ contributes $U_j$ if $i_k \le j$ and $V_j$ if $i_k > j$, so independence across boundaries gives
+\[
+\E\prod_{k = 1}^d q(x_k) = C \prod_{j = 1}^{m - 1} \E\bigl[U_j^{n_j} V_j^{d - n_j}\bigr] = \left(\prod_{k = 1}^d a_{k m}\right) \prod_{j = 1}^{m - 1} \prod_{k = 1}^{n_j} \frac{a_{k j}}{a_{k, j + 1}}.
+\]
+Because $k \le n_j$ holds precisely when $i_k \le j$, the factor for each fixed rank $k$ telescopes to $a_{k m} \prod_{j = i_k}^{m - 1} (a_{k j} / a_{k, j + 1}) = a_{k, i_k}$, matching the unnormalized ordered product kernel identically.
+
+Finally, let $M = \int_{\R} q(x)\,\mathrm{d}x$ and let $Z = \int_{\R^d} \prod_{k = 1}^d g_k(x_{(k)})\,\mathrm{d}x \in (0, \infty)$. By Tonelli's theorem, $\E[M^d] = Z$. Tilting the finite probability law of $((U_j, V_j))_{j = 1}^{m - 1}$ by the nonnegative weight $M^d / Z$ assigns probability $0$ to $\{M = 0\}$ and represents the normalized kernel as the tilted expectation of $(q / M)^{\otimes d}$, using at most $(d + 1)^{m - 1}$ components.
+\end{proof}
+
+\section{Measurable extension, low dimensions, and the smooth criterion}\label{sec:proof}
+
+We first record two standard measure-theoretic ingredients in the form needed below. First, for finitely many finite measurable functions $g_1, \dots, g_d$ on $S \subset \R$, Lusin's theorem and inner regularity on bounded intervals produce an increasing sequence of compact sets $K_j \subset S$ such that $|S \setminus \bigcup_j K_j| = 0$ and every $g_k$ is continuous on each $K_j$; almost every point of $K_j$ is a Lebesgue density point of $K_j$. Second, the family of infinitely extendible laws on $\R^d$ is weakly closed: if $P_r \Rightarrow P$ with infinite exchangeable extensions $\widetilde{P}_r$ on $\R^{\mathbb{N}}$, tightness of the one-dimensional marginals gives compact sets $D_i \subset \R$ with $\widetilde{P}_r(X_i \notin D_i) \le \varepsilon 2^{-i}$, so the product $\prod_i D_i$ is compact and $\{\widetilde{P}_r\}$ is tight in $\R^{\mathbb{N}}$; any Prokhorov subsequential limit is exchangeable with $d$-marginal $P$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume first that $P = \E Q^{\otimes d}$. For each $k$, put $Z_k = \{x : g_k(x) = 0\}$. Since $f$ vanishes on $Z_k^d$, we have $0 = P(Z_k^d) = \E[Q(Z_k)^d]$, so $Q(Z_k) = 0$ almost surely. Intersecting over $1 \le k \le d$ gives $Q(S) = 1$ almost surely, whence $P(\R^d \setminus S^d) = 0$, proving condition~(1).
+
+Take increasing Lusin compact sets $K_j \subset S$ as above, and let $x < y$ be two Lebesgue density points of $K_j$. For small $h > 0$, the sets $A_h = K_j \cap (x - h, x + h)$ and $D_h = K_j \cap (y - h, y + h)$ are disjoint, ordered, and have positive measure. Evaluating $P$ on the labeled rectangles $A_h^n \times D_h^{d - n}$ yields
+\[
+\left(\frac{P(A_h^n \times D_h^{d - n})}{|A_h|^n |D_h|^{d - n}}\right)_{n = 0}^d = \left(\E\left[\frac{Q(A_h)}{|A_h|}\right]^n \left[\frac{Q(D_h)}{|D_h|}\right]^{d - n}\right)_{n = 0}^d \in \C_d.
+\]
+Every point of $A_h^n \times D_h^{d - n}$ has its first $n$ order statistics in $A_h$ and the remaining $d - n$ in $D_h$. Continuity of $g_1, \dots, g_d$ on $K_j$ implies that $f$ converges uniformly on $A_h^n \times D_h^{d - n}$ to $b_n(x, y)$ as $h \downarrow 0$. Because $\C_d$ is closed by Lemma~\ref{lem:binary}, $b(x, y) \in \C_d$. Covering $S$ up to a null set by $\bigcup_j K_j$ establishes condition~(2) without assuming that $Q$ has a density.
+
+Conversely, suppose conditions~(1) and~(2) hold. Fix a compact set $K_j \subset S$ with $P(K_j^d) > 0$. Partition a bounded interval containing $K_j$ into consecutive intervals of length at most $\delta$, intersect with $K_j$, and discard null cells to obtain ordered positive-measure cells $A_1 < \cdots < A_m$. Sampling representatives $z_i \in A_i$ independently from normalized Lebesgue measure on $A_i$, condition~(2) implies that with probability $1$ every ordered pair $(z_i, z_{i'})$ ($i < i'$) satisfies $b(z_i, z_{i'}) \in \C_d$; fix such a realization and define $g_k^{(\delta)}(x) = g_k(z_i) > 0$ on $A_i$ and $0$ outside $K_j$. By uniform continuity of the $g_k$ on the compact set $K_j$, $g_k^{(\delta)} \to g_k$ uniformly on $K_j$ as $\delta \downarrow 0$, and because $|K_j| < \infty$ the ordered product kernels converge in $L^1(\R^d)$ to $f \one_{K_j^d}$. Each normalized approximating density is infinitely extendible by Lemma~\ref{lem:grid}. Letting $\delta \downarrow 0$ and using weak closedness of infinitely extendible laws shows that $P(\,\cdot \mid K_j^d)$ is infinitely extendible. Finally, condition~(1) implies $P(K_j^d) \uparrow P(S^d) = 1$ as $j \to \infty$, so $P(\,\cdot \mid K_j^d) \to P$ in total variation, hence weakly, proving that $P$ is infinitely extendible.
+\end{proof}
+
+\begin{corollary}[Dimensions two and three]\label{cor:small}
+For $d \in \{2, 3\}$, the density~\eqref{eq:density} is infinitely extendible if and only if $f = 0$ almost everywhere on $\R^d \setminus S^d$ and
+\begin{equation}\label{eq:ratios}
+\frac{g_k(x)}{g_{k + 1}(x)} \le \frac{g_k(y)}{g_{k + 1}(y)} \qquad \text{for almost every } x < y \text{ in } S, \quad 1 \le k < d.
+\end{equation}
+For every $d \ge 2$, the adjacent-ratio inequalities~\eqref{eq:ratios} are necessary for infinite extendibility.
+\end{corollary}
+
+\begin{proof}
+When $d = 2$, the only nontrivial condition in~\eqref{eq:even} is $b_0 b_2 \ge b_1^2$; when $d = 3$,~\eqref{eq:odd} reduces to $b_0 b_2 \ge b_1^2$ and $b_1 b_3 \ge b_2^2$. In any dimension $d \ge 2$, the principal $2 \times 2$ minors of the two Hankel matrices include $b_n b_{n + 2} \ge b_{n + 1}^2$ for all $0 \le n \le d - 2$. Dividing by the positive product $b_n b_{n + 1} / g_{n + 1}(y)$ (using $b_{n + 1} / b_n = g_{n + 1}(x) / g_{n + 1}(y)$) yields $g_{n + 1}(x) / g_{n + 2}(x) \le g_{n + 1}(y) / g_{n + 2}(y)$.
+\end{proof}
+
+For example, $f(x) = 15 x_{(1)}^2 x_{(2)}$ on $(0, 1)^3$ is infinitely extendible: both adjacent ratios $g_1/g_2$ and $g_2/g_3$ equal $x$ (nondecreasing), and $\int_{(0, 1)^3} x_{(1)}^2 x_{(2)}\,\mathrm{d}x = 1/15$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:diff}]
+Recall first that a real symmetric matrix $C$ satisfies $(e^{t C_{i j}}) \succeq 0$ for all $t \ge 0$ if and only if $C$ is conditionally positive semidefinite, meaning $z^{\mathsf{T}} C z \ge 0$ whenever $\sum_i z_i = 0$. Necessity follows by expanding $z^{\mathsf{T}} (e^{t C_{i j}}) z = t z^{\mathsf{T}} C z + O(t^2)$ at $t = 0^+$. Conversely, if $C$ is conditionally positive semidefinite, then $D_{i j} = C_{i j} - C_{i 0} - C_{0 j} + C_{0 0}$ is positive semidefinite; entrywise exponentiation preserves $D \succeq 0$ by the Taylor series and Schur product theorem, and positive diagonal congruence by $\operatorname{diag}(e^{t C_{i 0}})$ gives $(e^{t C_{i j}}) \succeq 0$.
+
+Set $c_0(s) = 0$ and $c_n(s) = -\sum_{k = 1}^n a_k(s)$ for $1 \le n \le d$. Dividing $b_n(x, y)$ by the positive scalar $\prod_{k = 1}^d g_k(y)$ yields
+\[
+\frac{b_n(x, y)}{\prod_{k = 1}^d g_k(y)} = \exp\!\left(\int_x^y c_n(s)\,\mathrm{d}s\right), \qquad x < y \text{ in } I.
+\]
+Form the symmetric matrices $C^{(0)}(s) = (c_{i + j}(s))$ and $C^{(1)}(s) = (c_{i + j + 1}(s))$ with the exact Hankel dimensions of~\eqref{eq:even}--\eqref{eq:odd}. Let $T$ be the matrix whose columns are $e_i - e_{i + 1}$, spanning the zero-sum subspace. Direct differencing gives
+\[
+\bigl(T^{\mathsf{T}} C^{(\ell)}(s) T\bigr)_{i j} = c_{i + j + \ell}(s) - 2 c_{i + j + \ell + 1}(s) + c_{i + j + \ell + 2}(s) = \delta_{i + j + \ell + 1}(s),
+\]
+where empty compressions impose no condition. For both parities of $d$, these two compressed matrices are precisely the binary Hankel tests for $(\delta_1(s), \dots, \delta_{d - 1}(s)) \in \C_{d - 2}$. If $(\delta_1(s), \dots, \delta_{d - 1}(s)) \in \C_{d - 2}$ for every $s \in I$, then $\int_x^y C^{(\ell)}(s)\,\mathrm{d}s$ is conditionally positive semidefinite for every $x < y$ in $I$, so the entrywise exponential matrices are positive semidefinite and Theorem~\ref{thm:main} implies infinite extendibility. Conversely, if the normalized density is infinitely extendible, continuity extends the pairwise tests of Theorem~\ref{thm:main} to every $x < y$ in $I$; taking $x = s$ and $y = s + h$ and differentiating the zero-sum quadratic forms at $h = 0^+$ yields conditional positive semidefiniteness of $C^{(\ell)}(s)$, hence $(\delta_1(s), \dots, \delta_{d - 1}(s)) \in \C_{d - 2}$.
+\end{proof}
+
+\section{Sharp obstructions, verification, and open questions}\label{sec:examples}
+
+\begin{proposition}[Dimension-four separation between monotonicity and extendibility]\label{prop:threshold}
+Let $d = 4$, $A = (0, 1)$, $D = (1, 2)$, and $t > 0$. Set $(g_1, g_2, g_3, g_4) = (1, 2, 5/2, t/5)$ on $A$, $(1, 1, 1, 1)$ on $D$, and $0$ elsewhere, normalized by $Z = t + 37$. Then:
+\begin{enumerate}
+\item The density is infinitely extendible if and only if $t \ge 13$.
+\item All adjacent factor ratios satisfy~\eqref{eq:ratios} if and only if $t \ge 25/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The unnormalized binary vector across the single boundary is $b = (1, 1, 2, 5, t)$, with total integral $Z = \sum_{n = 0}^4 \binom{4}{n} b_n = t + 37$. Its two Hankel matrices are
+\[
+H = \begin{pmatrix} 1 & 1 & 2 \\ 1 & 2 & 5 \\ 2 & 5 & t \end{pmatrix}, \qquad K = \begin{pmatrix} 1 & 2 \\ 2 & 5 \end{pmatrix}.
+\]
+Both $K$ and the leading $2 \times 2$ block of $H$ are positive definite with determinant $1$, and the Schur complement of the leading block in $H$ is $\det H = t - 13$. By Lemma~\ref{lem:grid}, infinite extendibility holds if and only if $t \ge 13$. On $A$, the adjacent ratios are $(1/2, 4/5, 25/(2t))$ compared with $(1, 1, 1)$ on $D$, giving the monotonicity threshold $t \ge 25/2$.
+
+For $t \ge 13$, there is an explicit three-component mixture. Let $r_\pm = (3 \pm \sqrt{5})/2$ and $w_\pm = (\sqrt{5} \mp 1)/(2\sqrt{5})$, so $r_\pm^2 = 3 r_\pm - 1$ and the two-point variable $R$ with weights $w_\pm$ satisfies $(\E[R^n])_{n = 0}^4 = (1, 1, 2, 5, 13)$. Hence the unnormalized kernel equals
+\[
+\sum_{s \in \{-, +\}} w_s \prod_{i = 1}^4 \bigl(r_s \one_A(x_i) + \one_D(x_i)\bigr) + (t - 13) \prod_{i = 1}^4 \one_A(x_i),
+\]
+producing normalized i.i.d.\ mixture weights $w_s (r_s + 1)^4 / (t + 37)$ and $(t - 13)/(t + 37)$.
+\end{proof}
+
+At $t = 63/5$, all adjacent ratios are nondecreasing, yet pairing the nonnegative square $(v^2 - 3 u v + u^2)^2$ with the normalized binary vector yields $(t - 13)/(t + 37) = -1/124 < 0$, directly refuting extendibility (Figure~\ref{fig:quartic}). Notice that this example lies outside Gnedin's extreme-only class because both middle factors $g_2, g_3$ vary across the two cells.
+
+\begin{example}[Smooth obstruction and support counterexample]\label{ex:smooth}
+On $(0, 1)$ in dimension $d = 4$, take $g_k(x) = \exp(a_k x)$ with $(a_1, a_2, a_3, a_4) = (4, 3, 1, 0)$. All three gaps $(\delta_1, \delta_2, \delta_3) = (1, 2, 1)$ are strictly positive, yet $\delta_1 \delta_3 - \delta_2^2 = -3 < 0$, so Theorem~\ref{thm:diff} rules out extendibility. Directly, at spacing $h = \log(11/10)$ with $z = e^{-h} = 10/11$, the normalized binary vector is $(1, z^4, z^7, z^8, z^8)$, whose $3 \times 3$ Hankel determinant equals $-z^{15}(z - 1)^2(z^2 + z - 1)(z^2 + z + 1) < 0$ (Figure~\ref{fig:smooth}).
+
+Separately, the support condition~(1) in Theorem~\ref{thm:main} cannot be omitted: in dimension $d = 3$, taking $g_1 = \one_{(0, 1)}$, $g_2 = \one_{(1, 2)}$, $g_3 = \frac{1}{6}\one_{(2, 3)}$ gives $S = \emptyset$ (so condition~(2) holds vacuously), yet $P$ puts one coordinate in each cell almost surely, whereas any i.i.d.\ mixture $\E Q^{\otimes 3}$ with $P(A^3) = 0$ for each cell $A$ forces $Q(A) = 0$ almost surely.
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_smooth_log_derivative_cone.pdf}
+\caption{Smooth criterion in dimension four. (a) On the slice $\delta_1 = \delta_3 = 1$, adjacent-ratio monotonicity allows any $\delta_2 \ge 0$, whereas $\C_2$ requires $0 \le \delta_2 \le 1$; the slopes $(4, 3, 1, 0)$ give gaps $(1, 2, 1)$ and determinant $-3$. (b) Eighty-digit eigenvalues of the rescaled pair Hankel matrix $\widetilde{H}(h)$ compare the non-extendible slopes $(4, 3, 1, 0)$ against the extendible rank-one boundary $(3, 2, 1, 0)$. (c) Exact constant-slope boundary examples on $(0, 1)$.}
+\label{fig:smooth}
+\end{figure}
+
+Three separate Python scripts (\texttt{explore.py}, \texttt{audit\_checks.py}, and \texttt{independent\_audit.py}) execute 11,426 finite assertions (11,146 exact rational or symbolic assertions and 280 floating-point / 100-digit checks) covering dimensions $2 \le d \le 8$: equivalence between homogeneous binary Hankel matrices and Hausdorff moment matrices, singular boundary atoms such as $(1, 1, 1, 2)$, the $t = 25/2$ versus $t = 13$ witness, exact finite-partition reconstruction across 1,389 labelled tuples (first suite) and 1,743 occupancy classes covering 74,253 labelled tuples with 120 zero-mass outcomes (third suite), and 100-digit smooth exponential eigenvalues (Figure~\ref{fig:verif}). All finite tests corroborate the algebraic and finite-partition arguments and do not replace the measurable-extension proof.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_verification_and_gluing_summary.pdf}
+\caption{Independent verification summary. (a) Exact finite-partition reconstruction coverage across dimensions $2 \le d \le 6$ (zero normalization residual in all models; zero-mass outcomes receive zero weight under the $M^d/Z$ tilt). (b) Passing assertion counts across the three standalone suites (11,146 exact, 280 numerical). (c) Acceptance counts (23/35, 6/35, 1/35 in $d = 4, 5, 6$) among seeded monotone-ratio three-cell models; every accepted model passes full multivariate moment and localizing tests.}
+\label{fig:verif}
+\end{figure}
+
+\subsection*{Scope limits and open questions}
+Theorem~\ref{thm:main} characterizes existence of an infinite exchangeable extension for finite nonnegative measurable factors; it does not assert uniqueness of the directing law, existence of a density for $Q$, or handling of extended-valued factors requiring a $0 \cdot \infty$ convention. Two natural open questions remain: (1) characterize when the directing random measure $Q$ of an extendible ordered product density is unique in law, and (2) determine the sharp minimum number of i.i.d.\ components needed for finite-partition densities beyond the $(d + 1)^{m - 1}$ upper bound of Lemma~\ref{lem:grid}.
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the open question of J.-F.~Mai~\cite{Mai2020} and the extreme-only characterization of A.~V.~Gnedin~\cite{Gnedin1995}, alongside the extendibility criteria of T.~Konstantopoulos and L.~Yuan~\cite{KY2019} and the truncated moment theory of R.~E.~Curto and L.~A.~Fialkow~\cite{CF1991}. While the classical binary cone duality and the extreme-only theorem were known previously, the full ordered-product binary Hankel characterization (Theorem~\ref{thm:main}), the telescoping finite-partition mixture (Lemma~\ref{lem:grid}), the smooth logarithmic-derivative criterion (Theorem~\ref{thm:diff}), and the sharp dimension-four separation ($t = 25/2$ vs.\ $t = 13$, Proposition~\ref{prop:threshold}) are new contributions of this work. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/binary-moment-criterion-order-statistic-extendibility}
+archive the LaTeX source files, vector figures, figure-generation script, and all three independent Python verification scripts (\texttt{explore.py}, \texttt{audit\_checks.py}, and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{Mai2020,Gnedin1995,KY2019,CF1991}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including the $t = 63/5$ quartic separation, the smooth $(4, 3, 1, 0)$ example, and the singular $(1, 1, 1, 2)$ boundary atom), exact-arithmetic Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as equating adjacent-ratio monotonicity with extendibility for $d \ge 4$, using ordinary Stieltjes moments rather than homogeneous binary moments, or omitting the support condition $f = 0$ outside $S^d$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational and symbolic arithmetic (tolerance $0$) across 11146 exact cases for $2 \le d \le 8$ (including 1389 labelled tuples in the first suite and 1743 occupancy classes covering 74253 labelled tuples in the third suite) alongside 280 numerical checks (210 standard-precision and 70 100-digit smooth Hankel eigenvalue checks, tolerance $10^{-90}$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$d, x_{(k)}$ & Dimension ($d \ge 2$) and $k$-th smallest order statistic & Section~\ref{sec:intro} \\
+$g_k, f, S$ & Finite nonnegative rank factors, ordered product density, common positive support & Section~\ref{sec:intro} \\
+$P, Q$ & Law of $f$ and directing random probability measure in $P = \E Q^{\otimes d}$ & Section~\ref{sec:intro} \\
+$b_n(x, y)$ & Two-location binary product vector ($0 \le n \le d$) & Section~\ref{sec:intro} \\
+$\C_d$ & Closed homogeneous binary moment cone of degree $d$ & Section~\ref{sec:binary} \\
+$a_k(s), \delta_k(s)$ & Logarithmic derivative $(\log g_k)'(s)$ and gap $a_k(s) - a_{k + 1}(s)$ & Section~\ref{sec:intro} \\
+$A_i, a_{k i}$ & Ordered finite-measure partition cells and positive factor values & Section~\ref{sec:grid} \\
+$B_j, (U_j, V_j)$ & Normalized boundary vector and independent binary representing pair & Section~\ref{sec:grid} \\
+$q, M, Z$ & Unnormalized random component, mass $M = \int q$, total kernel integral $Z = \E[M^d]$ & Section~\ref{sec:grid} \\
+$K_j, A_h, D_h$ & Increasing Lusin compact subsets of $S$ and density-point neighborhoods & Section~\ref{sec:proof} \\
+$c_n(s), C^{(\ell)}(s), T$ & Cumulative negative slopes, Hankel slope matrices, difference matrix & Section~\ref{sec:proof} \\
+$H, K, r_\pm, w_\pm$ & Dimension-four Hankel matrices and explicit two-point threshold atoms & Section~\ref{sec:examples} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{CF1991}
+R. E. Curto and L. A. Fialkow,
+\emph{Recursiveness, positivity, and truncated moment problems},
+Houston J. Math. 17 (1991), no. 4, 603--635.
+
+\bibitem{Gnedin1995}
+A. V. Gnedin,
+\emph{On a class of exchangeable sequences},
+Statist. Probab. Lett. 25 (1995), no. 4, 351--355, doi:10.1016/0167-7152(94)00240-3.
+
+\bibitem{KY2019}
+T. Konstantopoulos and L. Yuan,
+\emph{On the extendibility of finitely exchangeable probability measures},
+Trans. Amer. Math. Soc. 371 (2019), no. 10, 7067--7092, doi:10.1090/tran/7701.
+
+\bibitem{Mai2020}
+J.-F. Mai,
+\emph{The infinite extendibility problem for exchangeable real-valued random vectors},
+Probab. Surv. 17 (2020), 677--753, doi:10.1214/19-PS336, arXiv:1907.04054.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
