@@ -12,7 +12,7 @@ We characterize when a Lebesgue probability density of the ordered product form 
 
 ## Repository contents
 
-- `main.tex` / `main.pdf`: Manuscript source and compiled PDF.
+- `main.tex` / [`main.pdf`](main.pdf): Manuscript source and compiled PDF.
 - `figures/`: Clean vector PDF figures (`fig1_d4_hankel_vs_monotone_cone.pdf`, `fig2_smooth_log_derivative_cone.pdf`, `fig3_verification_and_gluing_summary.pdf`).
 - `explore.py`: Exact symbolic and rational verification of binary moment cones, Hausdorff equivalence, boundary atoms, the $t = 25/2$ vs. $t = 13$ threshold, and finite-partition constructions (2,433 assertions).
 - `audit_checks.py`: Separate exact-arithmetic implementation verifying global moment matrices and counterexample witnesses (552 exact assertions).
